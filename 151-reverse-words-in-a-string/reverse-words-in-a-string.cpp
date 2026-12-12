@@ -3,29 +3,28 @@ public:
     string reverseWords(string s) {
         reverse(s.begin(), s.end());
         int n = s.length();
-        int i =0; int j = 0;
-        string ans = "";
+        int i=0, j=0;
+        string res = "";
         while(j<n){
             while(i<n && s[i]==' '){
                 i++;
             }
-            j = i;
+            j=i;
 
             while(j<n && s[j]!=' '){
                 j++;
             }
 
+
             if(i<n){
                 reverse(s.begin()+i, s.begin()+j);
-                if(!ans.empty()){
-                    ans += ' ';
+                if(!res.empty()){
+                    res += ' ';
                 }
-                ans += s.substr(i, j-i);
+                res += s.substr(i, j-i);
             }
-
-            i = j;
+            i=j;
         }
-
-        return ans;
+        return res;
     }
 };
